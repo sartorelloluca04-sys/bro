@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SerraVision AI — Anteprima Serramenti</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,500;0,9..40,700;1,9..40,400&family=Playfair+Display:wght@600;800&display=swap" rel="stylesheet" />
+  <style>
+    :root{--bg:#0c0f14;--surface:#161a22;--surface-2:#1e2330;--border:#2a3040;--accent:#d4a853;--accent-glow:#d4a85344;--accent-hover:#e8bf6a;--text:#e8eaf0;--text-dim:#8892a4;--success:#4ade80;--error:#f87171;--warning:#fbbf24;--radius:12px;--radius-lg:20px}
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+    body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 80% 60% at 20% 10%,#d4a85308 0%,transparent 60%),radial-gradient(ellipse 60% 50% at 80% 90%,#4a6fa508 0%,transparent 60%);pointer-events:none;z-index:0}
+    .app{position:relative;z-index:1}
+    .header{padding:24px 32px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);backdrop-filter:blur(20px);background:#0c0f14cc;position:sticky;top:0;z-index:100}
+    .logo{font-family:'Playfair Display',serif;font-size:clamp(20px,3vw,26px);font-weight:800}.logo span{color:var(--accent)}
+    .badge{font-size:11px;text-transform:uppercase;letter-spacing:2px;color:var(--text-dim);background:var(--surface-2);padding:6px 14px;border-radius:100px;border:1px solid var(--border)}
+    .main{max-width:1100px;margin:0 auto;padding:36px 20px 80px}
+    .hero{text-align:center;margin-bottom:40px}
+    .hero h1{font-family:'Playfair Display',serif;font-size:clamp(26px,4vw,40px);font-weight:600;line-height:1.2;margin-bottom:10px}
+    .hero p{color:var(--text-dim);font-size:15px;max-width:540px;margin:0 auto;line-height:1.6}
+    .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:28px;margin-bottom:24px;animation:fadeUp .5s ease both}
+    .card:nth-child(2){animation-delay:.08s}.card:nth-child(3){animation-delay:.16s}.card:nth-child(4){animation-delay:.24s}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+    .ch{display:flex;align-items:center;gap:14px;margin-bottom:20px}
+    .cn{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#b8892e);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;color:#0c0f14;flex-shrink:0}
+    .ct{font-size:17px;font-weight:700}.cs{font-size:12px;color:var(--text-dim);margin-top:2px}
+    input[type="password"],input[type="text"],textarea,select{width:100%;background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:14px;outline:none;transition:border-color .2s,box-shadow .2s}
+    input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-glow)}
+    textarea{resize:vertical;min-height:90px}
+    .akr{display:flex;gap:10px;flex-wrap:wrap}.akw{flex:1;min-width:200px;position:relative}
+    .tv{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--text-dim);cursor:pointer;font-size:16px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 24px;border-radius:var(--radius);border:none;font-family:'DM Sans',sans-serif;font-weight:600;font-size:14px;cursor:pointer;transition:all .25s;white-space:nowrap}
+    .bp{background:linear-gradient(135deg,var(--accent),#c9982e);color:#0c0f14;box-shadow:0 4px 20px var(--accent-glow)}
+    .bp:hover{background:linear-gradient(135deg,var(--accent-hover),#daa830);transform:translateY(-1px)}
+    .bp:disabled{opacity:.5;cursor:not-allowed;transform:none}
+    .bs{background:var(--surface-2);color:var(--text);border:1px solid var(--border)}.bs:hover{background:#252b38}
+    .bsm{padding:10px 16px;font-size:13px}
+    .sd{width:8px;height:8px;border-radius:50%;display:inline-block}
+    .sd.ok{background:var(--success);box-shadow:0 0 8px #4ade8066}
+    .sd.err{background:var(--error);box-shadow:0 0 8px #f8717166}
+    .sd.pending{background:var(--accent);animation:pulse 1.5s infinite}
+    @keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+    .st{font-size:13px;display:flex;align-items:center;gap:8px;padding:8px 0}
+    .ug{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    @media(max-width:680px){.ug{grid-template-columns:1fr}}
+    .uz{border:2px dashed var(--border);border-radius:var(--radius-lg);padding:32px 20px;text-align:center;cursor:pointer;transition:all .3s;position:relative;overflow:hidden;min-height:200px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+    .uz:hover{border-color:var(--accent);background:var(--accent-glow)}
+    .uz.has{border-style:solid;border-color:var(--accent);padding:6px}
+    .uz.has img{width:100%;height:100%;object-fit:cover;border-radius:14px}
+    .uz input{display:none}
+    .ui{font-size:36px;margin-bottom:10px;opacity:.6}
+    .ul{font-weight:600;font-size:14px;margin-bottom:4px}
+    .uh{font-size:11px;color:var(--text-dim)}
+    .ri{position:absolute;top:12px;right:12px;width:28px;height:28px;border-radius:50%;background:#000c;border:1px solid #fff3;color:#fff;cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;z-index:5}
+    .ri:hover{background:var(--error)}
+    .or{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}
+    .og{display:flex;flex-direction:column;gap:4px}
+    .og label{font-size:11px;color:var(--text-dim);font-weight:500;text-transform:uppercase;letter-spacing:.5px}
+    .og select{min-width:150px}
+    .rp{border:1px dashed var(--border);border-radius:var(--radius-lg);padding:60px 20px;text-align:center;color:var(--text-dim)}
+    .rp .pi{font-size:42px;margin-bottom:12px;opacity:.3}
+    .riw{border-radius:var(--radius-lg);overflow:hidden;border:1px solid var(--accent);margin-bottom:12px}
+    .riw img{width:100%;display:block}
+    .db{display:flex;gap:10px;padding:14px;background:var(--surface-2);justify-content:center;flex-wrap:wrap}
+    .pw{margin-top:18px;display:none}.pw.active{display:block}
+    .pt{height:5px;background:var(--bg);border-radius:100px;overflow:hidden;margin-bottom:10px}
+    .pf{height:100%;background:linear-gradient(90deg,var(--accent),#e8bf6a);border-radius:100px;width:0%;transition:width .5s ease}
+    .ps{font-size:13px;color:var(--text-dim);text-align:center}
+    .lt{margin-top:10px;text-align:center}
+    .lp{margin-top:10px;background:#0a0d12;border:1px solid var(--border);border-radius:var(--radius);padding:14px;font-family:'Courier New',monospace;font-size:11px;max-height:240px;overflow-y:auto;display:none;line-height:1.7}
+    .lp.open{display:block}
+    .le{padding:1px 0;word-break:break-all}
+    .le.err{color:var(--error)}.le.ok{color:var(--success)}.le.info{color:var(--accent)}.le.warn{color:var(--warning)}
+    .footer{text-align:center;padding:28px;color:var(--text-dim);font-size:11px;border-top:1px solid var(--border)}
+    .spinner{display:inline-block;width:16px;height:16px;border:2px solid #0c0f1444;border-top-color:#0c0f14;border-radius:50%;animation:spin .7s linear infinite}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    .hidden{display:none!important}
+    @media(max-width:500px){.header{padding:16px 14px;flex-wrap:wrap;gap:8px}.main{padding:20px 12px 60px}.card{padding:20px 16px}}
+  </style>
+</head>
+<body>
+<div class="app">
+  <header class="header">
+    <div class="logo">Serra<span>Vision</span> AI</div>
+    <div class="badge">Powered by Leonardo AI</div>
+  </header>
+  <main class="main">
+    <div class="hero">
+      <h1>Visualizza i nuovi serramenti<br/>sulla tua casa</h1>
+      <p>Carica una foto della casa e un'immagine del serramento desiderato. L'AI genererà un'anteprima realistica.</p>
+    </div>
+
+    <!-- 1 API Key -->
+    <section class="card">
+      <div class="ch"><div class="cn">1</div><div><div class="ct">Configurazione API</div><div class="cs">Inserisci la tua API Key di Leonardo AI</div></div></div>
+      <div class="akr">
+        <div class="akw">
+          <input type="password" id="apiKey" placeholder="Incolla qui la tua API Key Leonardo AI..." autocomplete="off" />
+          <button class="tv" onclick="let i=document.getElementById('apiKey');i.type=i.type==='password'?'text':'password'">👁</button>
+        </div>
+        <button class="btn bs bsm" onclick="testKey()">Verifica</button>
+        <button class="btn bs bsm" onclick="saveKey()">💾 Salva</button>
+      </div>
+      <div class="st" id="apiSt"></div>
+    </section>
+
+    <!-- 2 Upload -->
+    <section class="card">
+      <div class="ch"><div class="cn">2</div><div><div class="ct">Carica le immagini</div><div class="cs">La foto della casa e l'immagine del serramento</div></div></div>
+      <div class="ug">
+        <div class="uz" id="hZ" onclick="document.getElementById('hI').click()">
+          <input type="file" id="hI" accept="image/png,image/jpeg,image/webp" onchange="onFile(this,'h')" />
+          <div id="hP"><div class="ui">🏠</div><div class="ul">Foto della Casa</div><div class="uh">JPG, PNG o WebP</div></div>
+          <img id="hV" class="hidden" /><button class="ri hidden" id="hR" onclick="rmImg(event,'h')">✕</button>
+        </div>
+        <div class="uz" id="wZ" onclick="document.getElementById('wI').click()">
+          <input type="file" id="wI" accept="image/png,image/jpeg,image/webp" onchange="onFile(this,'w')" />
+          <div id="wP"><div class="ui">🪟</div><div class="ul">Serramento</div><div class="uh">JPG, PNG o WebP</div></div>
+          <img id="wV" class="hidden" /><button class="ri hidden" id="wR" onclick="rmImg(event,'w')">✕</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 Generate -->
+    <section class="card">
+      <div class="ch"><div class="cn">3</div><div><div class="ct">Genera l'anteprima</div><div class="cs">Personalizza il prompt e avvia la generazione</div></div></div>
+      <textarea id="prompt">Replace the existing windows and doors of this house with the new window/door frames shown in the reference image. Keep the house structure, walls, roof and surroundings exactly the same. Only change the windows and door frames to match the style, color and material of the reference serramento image. Photorealistic result, high quality architectural rendering, natural lighting.</textarea>
+      <div class="or">
+        <div class="og"><label>Modello</label>
+          <select id="model">
+            <option value="7b592283-e8a7-4c5a-9ba6-d18c31f258b9">Lucid Origin (consigliato)</option>
+            <option value="de7d3faf-762f-48e0-b3b7-9d0ac3a3fcf3">Phoenix 1.0</option>
+            <option value="6b645e3a-d64f-4341-a6d8-7a3690fbf042">Phoenix 0.9</option>
+            <option value="aa77f04e-3eec-4034-9c07-d0f619684628">Kino XL</option>
+            <option value="b24e16ff-06e3-43eb-8d33-4416c2d75876">Lightning XL</option>
+          </select>
+        </div>
+        <div class="og"><label>Dimensione</label>
+          <select id="size">
+            <option value="1024x768">1024×768</option>
+            <option value="768x1024">768×1024</option>
+            <option value="1024x1024">1024×1024</option>
+          </select>
+        </div>
+        <div class="og"><label>Forza casa</label>
+          <select id="iStr">
+            <option value="0.30">Bassa</option>
+            <option value="0.45">Medio-bassa</option>
+            <option value="0.55" selected>Media</option>
+            <option value="0.65">Medio-alta</option>
+            <option value="0.75">Alta</option>
+          </select>
+        </div>
+        <div class="og"><label>Forza serramento</label>
+          <select id="sStr">
+            <option value="Low">Bassa</option>
+            <option value="Mid" selected>Media</option>
+            <option value="High">Alta</option>
+          </select>
+        </div>
+      </div>
+      <div style="margin-top:20px"><button class="btn bp" id="genBtn" onclick="generate()"><span id="genTxt">✨ Genera Anteprima</span></button></div>
+      <div class="pw" id="pW"><div class="pt"><div class="pf" id="pF"></div></div><div class="ps" id="pS"></div></div>
+    </section>
+
+    <!-- 4 Result -->
+    <section class="card">
+      <div class="ch"><div class="cn">4</div><div><div class="ct">Risultato</div><div class="cs">L'anteprima generata dall'AI</div></div></div>
+      <div id="rA">
+        <div class="rp" id="rPH"><div class="pi">🖼️</div><p>L'immagine generata apparirà qui</p></div>
+        <div id="rC" class="hidden"></div>
+      </div>
+    </section>
+
+    <div class="lt"><button class="btn bs bsm" onclick="document.getElementById('logP').classList.toggle('open')">🔧 Log Debug</button></div>
+    <div class="lp" id="logP"></div>
+  </main>
+  <footer class="footer">SerraVision AI — Powered by Leonardo AI API</footer>
+</div>
+
+<script>
+const PROXY="/.netlify/functions/leonardo";
+let hFile=null,wFile=null,hB64=null,wB64=null,busy=false;
+
+function log(m,t=""){const p=document.getElementById("logP"),d=document.createElement("div");d.className=`le ${t}`;d.textContent=`[${new Date().toLocaleTimeString("it-IT")}] ${m}`;p.appendChild(d);p.scrollTop=p.scrollHeight;t==="err"?console.error(m):console.log(m)}
+function gk(){return document.getElementById("apiKey").value.trim()}
+function saveKey(){const k=gk();if(k){try{localStorage.setItem("svk",k)}catch(e){}log("Key salvata","ok")}}
+function loadKey(){try{const k=localStorage.getItem("svk");if(k)document.getElementById("apiKey").value=k}catch(e){}}
+function setSt(t,m){document.getElementById("apiSt").innerHTML=`<span class="sd ${t}"></span> ${m}`}
+
+async function proxy(action,payload={}){
+  const k=gk();if(!k)throw new Error("API Key mancante");
+  log(`→ ${action}`,"info");
+  const r=await fetch(PROXY,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action,apiKey:k,payload})});
+  const d=await r.json();
+  if(!r.ok){const e=d.error?(typeof d.error==="string"?d.error:JSON.stringify(d.error)):`HTTP ${r.status}`;log(`✗ ${e}`,"err");throw new Error(e)}
+  log(`✓ ${action}`,"ok");return d;
+}
+
+async function testKey(){
+  if(!gk()){setSt("err","Inserisci una API Key");return}
+  setSt("pending","Verifica...");
+  try{await proxy("me");setSt("ok","API Key valida ✓")}catch(e){setSt("err",e.message)}
+}
+
+function onFile(inp,t){
+  const f=inp.files[0];if(!f)return;
+  if(t==="h")hFile=f;else wFile=f;
+  const r=new FileReader();
+  r.onload=e=>{
+    const du=e.target.result;
+    if(t==="h")hB64=du.split(",")[1];else wB64=du.split(",")[1];
+    document.getElementById(t+"V").src=du;document.getElementById(t+"V").classList.remove("hidden");
+    document.getElementById(t+"P").classList.add("hidden");document.getElementById(t+"R").classList.remove("hidden");
+    document.getElementById(t+"Z").classList.add("has");log(`${t==="h"?"Casa":"Serramento"}: ${f.name}`,"ok");
+  };r.readAsDataURL(f);
+}
+function rmImg(e,t){
+  e.stopPropagation();document.getElementById(t+"V").classList.add("hidden");
+  document.getElementById(t+"P").classList.remove("hidden");document.getElementById(t+"R").classList.add("hidden");
+  document.getElementById(t+"Z").classList.remove("has");document.getElementById(t+"I").value="";
+  if(t==="h"){hFile=null;hB64=null}else{wFile=null;wB64=null}
+}
+function ext(f){const n=f.name.toLowerCase();return n.endsWith(".png")?"png":n.endsWith(".webp")?"webp":"jpg"}
+
+async function uploadImg(file,b64){
+  const ex=ext(file);
+  log(`Upload (${ex})...`,"info");
+  const d=await proxy("init-image",{extension:ex});
+  const u=d.uploadInitImage;
+  if(!u?.url)throw new Error("No presigned URL");
+  const id=u.id;log(`ID: ${id}`,"ok");
+
+  log("Upload S3 via proxy...","info");
+  await proxy("s3-upload",{url:u.url,fields:u.fields,fileBase64:b64,extension:ex});
+  log("S3 ok ✓","ok");
+  await new Promise(r=>setTimeout(r,2000));
+  return id;
+}
+
+async function generate(){
+  if(busy)return;
+  if(!gk()){alert("Inserisci la API Key.");return}
+  if(!hFile||!hB64){alert("Carica la foto della casa.");return}
+  if(!wFile||!wB64){alert("Carica l'immagine del serramento.");return}
+  const pr=document.getElementById("prompt").value.trim();
+  if(!pr){alert("Scrivi un prompt.");return}
+
+  busy=true;const btn=document.getElementById("genBtn");btn.disabled=true;
+  document.getElementById("genTxt").innerHTML='<span class="spinner"></span> Generazione...';
+  sp(true);up(5,"Preparazione...");
+
+  try{
+    up(10,"Upload casa...");
+    const hId=await uploadImg(hFile,hB64);
+    up(30,"Upload serramento...");
+    const wId=await uploadImg(wFile,wB64);
+
+    up(50,"Richiesta generazione...");
+    const[w,h]=document.getElementById("size").value.split("x").map(Number);
+    const mid=document.getElementById("model").value;
+    // Phoenix and Lucid models don't support SDXL controlnet preprocessor IDs
+    // Use imagePrompts for the serramento reference + init_image_id for the house
+    const isLeoModel=mid==="6b645e3a-d64f-4341-a6d8-7a3690fbf042"||mid==="de7d3faf-762f-48e0-b3b7-9d0ac3a3fcf3"||mid==="7b592283-e8a7-4c5a-9ba6-d18c31f258b9";
+    const payload={
+      prompt:pr,modelId:mid,
+      width:w,height:h,num_images:1,alchemy:true,
+      init_image_id:hId,
+      init_strength:parseFloat(document.getElementById("iStr").value),
+    };
+    if(isLeoModel){
+      // Leonardo proprietary models: use imagePrompts for the serramento
+      payload.imagePrompts=[wId];
+      payload.contrast=3.5;
+    }else{
+      // SDXL models: use controlnets with Style Reference (67)
+      payload.controlnets=[{initImageId:wId,initImageType:"UPLOADED",preprocessorId:67,strengthType:document.getElementById("sStr").value}];
+    }
+    log("Payload: "+JSON.stringify(payload),"info");
+    const gr=await proxy("generate",payload);
+    const gid=gr.sdGenerationJob?.generationId;
+    if(!gid)throw new Error("No generationId");
+    log(`GenID: ${gid}`,"ok");
+
+    up(60,"Generazione in corso...");
+    const imgs=await poll(gid);
+    up(100,"Completato! ✓");showRes(imgs);log("🎉 Fatto!","ok");
+  }catch(err){
+    log("ERRORE: "+err.message,"err");up(0,"Errore: "+err.message);
+    let m=err.message;
+    if(m.includes("Authentication")||m.includes("access-denied"))m+="\n\nAPI Key non valida.";
+    if(m.includes("not enough"))m+="\n\nCrediti esauriti.";
+    alert(m);
+  }finally{
+    busy=false;btn.disabled=false;
+    document.getElementById("genTxt").innerHTML="✨ Genera Anteprima";
+    setTimeout(()=>sp(false),5000);
+  }
+}
+
+async function poll(gid){
+  for(let i=0;i<60;i++){
+    await new Promise(r=>setTimeout(r,3000));
+    up(60+Math.min(35,i*2),`Attendo... (${i+1})`);
+    try{
+      const d=await proxy("poll",{generationId:gid});
+      const g=d.generations_by_pk;if(!g)continue;
+      log(`Poll ${i+1}: ${g.status}`,"info");
+      if(g.status==="COMPLETE"){if(g.generated_images?.length)return g.generated_images;throw new Error("0 immagini")}
+      if(g.status==="FAILED")throw new Error("Generazione fallita");
+    }catch(e){if(e.message.includes("fallita"))throw e;log(`Poll err: ${e.message}`,"warn")}
+  }
+  throw new Error("Timeout");
+}
+
+function showRes(imgs){
+  document.getElementById("rPH").classList.add("hidden");
+  const c=document.getElementById("rC");c.classList.remove("hidden");c.innerHTML="";
+  imgs.forEach((img,i)=>{c.innerHTML+=`<div class="riw"><img src="${img.url}" alt="Risultato ${i+1}"/><div class="db"><a href="${img.url}" target="_blank" class="btn bp bsm">📥 Scarica</a><a href="${img.url}" target="_blank" class="btn bs bsm">🔗 Apri</a></div></div>`});
+  c.scrollIntoView({behavior:"smooth",block:"center"});
+}
+
+function sp(s){document.getElementById("pW").classList.toggle("active",s)}
+function up(p,m){document.getElementById("pF").style.width=p+"%";document.getElementById("pS").textContent=m}
+document.addEventListener("DOMContentLoaded",loadKey);
+</script>
+</body>
+</html>
